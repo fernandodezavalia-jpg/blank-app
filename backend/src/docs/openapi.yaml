@@ -1,0 +1,235 @@
+openapi: 3.1.0
+info:
+  title: Plataforma Contable Empresarial
+  version: 0.1.0
+  description: |
+    API inicial para autenticación y plan de cuentas con trazabilidad y auditoría.
+servers:
+  - url: http://localhost:4000
+    description: Entorno local
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+    LoginResponse:
+      type: object
+      properties:
+        tokens:
+          type: object
+          properties:
+            accessToken:
+              type: string
+            refreshToken:
+              type: string
+            expiresIn:
+              type: string
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+            email:
+              type: string
+            fullName:
+              type: string
+            role:
+              type: string
+    RefreshRequest:
+      type: object
+      required:
+        - refreshToken
+      properties:
+        refreshToken:
+          type: string
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ASSET, LIABILITY, EQUITY, INCOME, EXPENSE, MEMORANDUM]
+        parentId:
+          type: integer
+          nullable: true
+        level:
+          type: integer
+        isActive:
+          type: boolean
+        currency:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+paths:
+  /api/auth/login:
+    post:
+      summary: Autenticar usuario
+      tags: [Autenticación]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Autenticación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciales inválidas
+  /api/auth/refresh:
+    post:
+      summary: Renovar tokens
+      tags: [Autenticación]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Tokens renovados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  refreshToken:
+                    type: string
+                  expiresIn:
+                    type: string
+        '401':
+          description: Refresh token inválido
+  /api/accounts:
+    get:
+      summary: Listar plan de cuentas
+      security:
+        - bearerAuth: []
+      tags: [PlanDeCuentas]
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: type
+          schema:
+            type: string
+        - in: query
+          name: isActive
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Lista de cuentas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+    post:
+      summary: Crear cuenta contable
+      security:
+        - bearerAuth: []
+      tags: [PlanDeCuentas]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '201':
+          description: Cuenta creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+  /api/accounts/{id}:
+    get:
+      summary: Obtener cuenta por ID
+      security:
+        - bearerAuth: []
+      tags: [PlanDeCuentas]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cuenta encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        '404':
+          description: Cuenta no encontrada
+    put:
+      summary: Actualizar cuenta
+      security:
+        - bearerAuth: []
+      tags: [PlanDeCuentas]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '200':
+          description: Cuenta actualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+    delete:
+      summary: Eliminar cuenta
+      security:
+        - bearerAuth: []
+      tags: [PlanDeCuentas]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Eliminado
+        '400':
+          description: No se puede eliminar

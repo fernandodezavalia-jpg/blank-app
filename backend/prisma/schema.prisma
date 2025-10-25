@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  email          String          @unique
+  passwordHash   String
+  fullName       String
+  roleId         Int
+  role           Role            @relation(fields: [roleId], references: [id])
+  refreshTokens  RefreshToken[]
+  auditLogs      AuditLog[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Account {
+  id               Int       @id @default(autoincrement())
+  code             String    @unique
+  name             String
+  type             AccountType
+  parentId         Int?
+  parent           Account?  @relation("AccountHierarchy", fields: [parentId], references: [id])
+  children         Account[] @relation("AccountHierarchy")
+  isActive         Boolean   @default(true)
+  level            Int
+  currency         String    @default("ARS")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  journalLines     JournalLine[]
+}
+
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  INCOME
+  EXPENSE
+  MEMORANDUM
+}
+
+model JournalEntry {
+  id          Int           @id @default(autoincrement())
+  date        DateTime
+  description String
+  source      String
+  reference   String?
+  lines       JournalLine[]
+  createdById Int
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  createdAt   DateTime      @default(now())
+}
+
+model JournalLine {
+  id            Int          @id @default(autoincrement())
+  entryId       Int
+  entry         JournalEntry @relation(fields: [entryId], references: [id])
+  accountId     Int
+  account       Account      @relation(fields: [accountId], references: [id])
+  debit         Decimal      @default(0)
+  credit        Decimal      @default(0)
+  description   String?
+  createdAt     DateTime     @default(now())
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  entity     String
+  entityId   String
+  action     String
+  userId     Int?
+  user       User?    @relation(fields: [userId], references: [id])
+  timestamp  DateTime @default(now())
+  metadata   Json
+}
+
