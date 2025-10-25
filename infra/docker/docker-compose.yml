@@ -1,0 +1,49 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: contabilidad-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: erp
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - '5432:5432'
+  backend:
+    build:
+      context: ../../
+      dockerfile: infra/docker/node.Dockerfile
+    container_name: contabilidad-backend
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/erp?schema=public
+      JWT_ACCESS_SECRET: super-secret-access
+      JWT_REFRESH_SECRET: super-secret-refresh
+    ports:
+      - '4000:4000'
+    volumes:
+      - ../../backend:/app
+    command: npm run dev --prefix backend
+  frontend:
+    build:
+      context: ../../
+      dockerfile: infra/docker/react.Dockerfile
+    container_name: contabilidad-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:4000
+    ports:
+      - '5173:5173'
+    volumes:
+      - ../../frontend:/app
+    command: npm run dev --prefix frontend -- --host 0.0.0.0
+volumes:
+  db-data:
