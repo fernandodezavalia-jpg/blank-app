@@ -1,18 +1,24 @@
-# 🎈 Blank app template
+# 🏪 Mi Negocio — app de gestión para pequeños negocios
 
-A simple Streamlit app template for you to modify!
+Una app hecha con [Streamlit](https://streamlit.io) para administrar un negocio pequeño:
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+- **📊 Resumen**: ventas totales, gastos, ganancia y productos con poco stock.
+- **🧾 Ventas**: registrá ventas (descuenta stock automáticamente) y mirá el historial.
+- **📦 Productos**: cargá productos con precio, costo y stock; editá el inventario en la tabla.
+- **👥 Clientes**: agenda de clientes con historial de compras.
+- **💸 Gastos**: registrá gastos por categoría y mirá en qué se va la plata.
 
-### How to run it on your own machine
+Los datos se guardan en una base SQLite local (`negocio.db`).
 
-1. Install the requirements
+### Cómo ejecutarla en tu máquina
+
+1. Instalá las dependencias
 
    ```
    $ pip install -r requirements.txt
    ```
 
-2. Run the app
+2. Ejecutá la app
 
    ```
    $ streamlit run streamlit_app.py
