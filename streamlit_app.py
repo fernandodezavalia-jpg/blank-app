@@ -9,7 +9,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from cheques import calculos, db
+from cheques import almacen as almacen_mod
+from cheques import auth, calculos
 from cheques.calculos import ParametrosDescuento, calcular_descuento, resumir
 from cheques.referencias import (
     AZUL,
@@ -22,6 +23,10 @@ from cheques.referencias import (
 )
 
 st.set_page_config(page_title="Descuento de cheques", page_icon="🧾", layout="wide")
+
+# El login corre antes que cualquier otra cosa: si no está configurado (modo local)
+# devuelve None y la app sigue de largo.
+usuario = auth.exigir_acceso()
 
 DEFAULTS = {
     "financiera": "",
@@ -79,12 +84,21 @@ def tabla(datos: pd.DataFrame, columnas_pesos=(), columnas_pct=(), **kwargs) -> 
 
 
 @st.cache_resource
-def _inicializar_db() -> bool:
-    db.inicializar()
-    return True
+def obtener_almacen():
+    """Firestore si está configurado en los secrets, SQLite local si no."""
+    almacen = almacen_mod.crear_almacen(_secrets())
+    almacen.inicializar()
+    return almacen
 
 
-_inicializar_db()
+def _secrets():
+    try:
+        return st.secrets
+    except FileNotFoundError:
+        return None
+
+
+db = obtener_almacen()
 
 
 def cargar_defaults() -> dict:
@@ -187,6 +201,8 @@ if "version" not in st.session_state:
 
 defaults = cargar_defaults()
 df = cartera(st.session_state["version"])
+
+auth.barra_de_sesion(usuario)
 
 st.title("🧾 Descuento de cheques")
 st.caption(
@@ -587,7 +603,7 @@ with tab_cartera:
             st.write("Ningún cheque coincide con los filtros.")
         else:
             columnas = [
-                "id", "numero", "banco", "librador", "importe", "fecha_descuento",
+                "numero", "banco", "librador", "importe", "fecha_descuento",
                 "fecha_vencimiento", "dias_para_vencer", "tna", "financiera", "lote",
                 "estado",
             ]
@@ -598,7 +614,7 @@ with tab_cartera:
                 estado=filtrado["estado"].map(ETIQUETAS_ESTADO).fillna(filtrado["estado"])
             ).rename(
                 columns={
-                    "id": "ID", "numero": "Cheque", "banco": "Banco", "librador": "Librador",
+                    "numero": "Cheque", "banco": "Banco", "librador": "Librador",
                     "importe": "Importe", "fecha_descuento": "Descuento",
                     "fecha_vencimiento": "Vencimiento", "dias_para_vencer": "Faltan",
                     "tna": "TNA %", "financiera": "Financiera", "lote": "Lote",
@@ -625,16 +641,17 @@ with tab_cartera:
 
         st.divider()
         st.subheader("Actualizar un cheque")
-        ids = df["id"].tolist()
+        # Los ids son texto: SQLite usa enteros y Firestore claves alfanuméricas.
+        ids = [str(i) for i in df["id"].tolist()]
         etiquetas = {
-            int(r["id"]): f"#{r['id']} — {r['numero']} · {r['banco']} · {pesos(r['importe'])} "
+            str(r["id"]): f"{r['numero']} · {r['banco']} · {pesos(r['importe'])} "
                           f"· vence {r['fecha_vencimiento'].strftime('%d/%m/%Y')}"
             for _, r in df.iterrows()
         }
         elegido = st.selectbox(
-            "Cheque", ids, format_func=lambda i: etiquetas[int(i)], key="sel_cheque"
+            "Cheque", ids, format_func=lambda i: etiquetas[i], key="sel_cheque"
         )
-        fila = df[df["id"] == elegido].iloc[0]
+        fila = df[df["id"].astype(str) == elegido].iloc[0]
 
         c1, c2, c3 = st.columns([2, 2, 1])
         nuevo_estado = c1.selectbox(
@@ -647,17 +664,17 @@ with tab_cartera:
         c3.write("")
         if c3.button("Actualizar", width="stretch"):
             db.actualizar_cheque(
-                int(elegido), {"estado": nuevo_estado, "fecha_cobro": fecha_cobro}
+                elegido, {"estado": nuevo_estado, "fecha_cobro": fecha_cobro}
             )
             refrescar()
             st.success("Cheque actualizado.")
             st.rerun()
 
         with st.expander("🗑️ Borrar este cheque"):
-            st.write(f"Vas a borrar: {etiquetas[int(elegido)]}")
+            st.write(f"Vas a borrar: {etiquetas[elegido]}")
             if st.checkbox("Confirmo que quiero borrarlo", key="conf_borrar"):
                 if st.button("Borrar definitivamente"):
-                    db.borrar_cheque(int(elegido))
+                    db.borrar_cheque(elegido)
                     refrescar()
                     st.success("Cheque borrado.")
                     st.rerun()
@@ -1066,4 +1083,9 @@ Verificá siempre contra la liquidación que te entreguen.
         )
 
     st.divider()
-    st.caption(f"Base de datos: `{db.RUTA_DB}`")
+    st.caption(f"Almacenamiento: {db.descripcion}")
+    if not auth.login_configurado():
+        st.caption(
+            "Login desactivado: la app está corriendo en modo local. "
+            "En la nube se activa solo al configurar los secrets."
+        )

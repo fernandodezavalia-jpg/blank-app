@@ -165,3 +165,6 @@ cython_debug/
 
 # Datos locales de la app (base SQLite con la cartera de cheques)
 datos/
+
+# Secrets de Streamlit (claves de Google y Firebase). Nunca subir.
+.streamlit/secrets.toml
