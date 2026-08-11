@@ -233,7 +233,7 @@ for i, t in enumerate(tipos, start=8):
 
 start = 8 + len(tipos) + 1
 ws3.cell(row=start, column=1, value="Por pais de sede").font = Font(name=FONT, bold=True, size=11)
-paises = sorted({(e[3] or "No declarado") for e in EXHIBITORS})
+paises = sorted({(e[3] or PENDIENTE) for e in EXHIBITORS})
 for i, p in enumerate(paises, start=start + 1):
     ws3.cell(row=i, column=1, value=p)
     ws3.cell(row=i, column=2, value=f"=COUNTIF('Expositores EWMA 2026'!D2:D{n},A{i})")

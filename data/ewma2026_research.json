@@ -968,6 +968,46 @@
         "https://en.wikipedia.org/wiki/Bauerfeind",
         "https://www.medicaldevice-network.com/data-insights/bauerfeind-revenue/"
       ]
+    },
+    {
+      "name": "Krystal Biotech Germany GmbH",
+      "confirmed_exhibitor": true,
+      "booth": "A72",
+      "hq_country": "Estados Unidos (Pittsburgh); filial alemana",
+      "ownership": "Publica",
+      "listing": "Nasdaq: KRYS",
+      "market_cap": "No fijada en esta investigacion",
+      "revenue": "VYJUVEK: USD 119,2m en el 2T-2026 (+24% interanual) y USD 116,4m en el 1T-2026 (+32%). Acumulado desde el lanzamiento: USD 965,9m.",
+      "ceo": "Krish S. Krishnan (Presidente del directorio y CEO)",
+      "innovation_contact": null,
+      "products": "VYJUVEK (beremagene geperpavec): primera terapia genica redosificable, topica, para epidermolisis bullosa distrofica",
+      "pricing": "No publico (medicamento de alto costo; precio negociado con pagadores por paciente)",
+      "countries": "Aprobado en EEUU, Europa, Japon y Reino Unido (MHRA). Lanzamientos previstos en Espania e Italia en 2026.",
+      "ma_history": "Sin M&A reportado.",
+      "sources": [
+        "https://ir.krystalbio.com/news-releases/news-release-details/krystal-biotech-announces-second-quarter-2026-financial-and",
+        "https://www.globenewswire.com/news-release/2026/08/03/3337358/0/en/Krystal-Biotech-Announces-Second-Quarter-2026-Financial-and-Operating-Results.html"
+      ]
+    },
+    {
+      "name": "RHEACELL GmbH & Co. KG",
+      "confirmed_exhibitor": true,
+      "booth": "I12",
+      "hq_country": "Alemania (Heidelberg)",
+      "ownership": "Privada. Accionistas reportados: la familia Mueller y TICEBA GmbH.",
+      "listing": "No cotiza",
+      "market_cap": "No divulgada",
+      "revenue": null,
+      "ceo": "PENDIENTE VERIFICAR (las fuentes consultadas solo dan iniciales)",
+      "innovation_contact": null,
+      "products": "Terapia celular topica con celulas madre mesenquimales ABCB5+ para ulcera venosa cronica y epidermolisis bullosa (ATMP)",
+      "pricing": "No publico",
+      "countries": "Autorizacion nacional del Paul-Ehrlich-Institut en Alemania para ulcera venosa cronica. Ensayos fase 3 en Europa, EEUU, Sudamerica y Taiwan. Primera presentacion ante la EMA prevista para 2026.",
+      "ma_history": "Alianza con AOP Health (tambien expositora, mismo stand I12) para avanzar la terapia celular en epidermolisis bullosa y heridas venosas cronicas.",
+      "sources": [
+        "https://www.rheacell.com/",
+        "https://trial.medpath.com/news/349a5de072b8c034/rheacell-and-aop-health-partner-to-advance-stem-cell-therapy-for-epidermolysis-bullosa-and-chronic-venous-wounds"
+      ]
     }
   ]
 }
