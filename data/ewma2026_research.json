@@ -629,6 +629,125 @@
         "https://www.prnewswire.com/news-releases/urgo-medical-strengthens-its-position-in-north-america-by-acquiring-realm-therapeutics-assets-300828091.html"
       ],
       "revenue": null
+    },
+    {
+      "name": "AOTI Ltd.",
+      "confirmed_exhibitor": true,
+      "booth": "F50",
+      "hq_country": "Irlanda / Estados Unidos",
+      "ownership": "Publica",
+      "listing": "LSE AIM: AOTI",
+      "market_cap": "~USD 56,7m (mar-2026)",
+      "revenue": "~USD 35m en H1 2026 (+10% interanual; +18% excluyendo Arizona Medicaid)",
+      "ceo": "Dr. Mike Griffiths (CEO y Presidente)",
+      "innovation_contact": null,
+      "products": "TWO2 (terapia de oxigeno topico multimodal) para heridas cronicas; respaldada por G-BA y NICE",
+      "pricing": "No publico; reembolso via Medicare/Medicaid y VA en EEUU",
+      "countries": "EEUU (VA, Medicaid), Reino Unido, Alemania e Irlanda",
+      "ma_history": "Salio a bolsa en AIM (London Stock Exchange). Cuota del ~75% del mercado de oxigeno topico. La cobertura nacional propuesta de Medicare podria ampliar el mercado direccionable hasta ~USD 26.000m.",
+      "sources": [
+        "https://www.londonstockexchange.com/discover/news-and-insights/aoti-inc-celebrates-its-successful-listing-aim",
+        "https://www.investegate.co.uk/announcement/rns/aoti-inc-di-regs-cat-3---aoti/trading-statement/9687625"
+      ]
+    },
+    {
+      "name": "PolyNovo UK Limited",
+      "confirmed_exhibitor": true,
+      "booth": "H10",
+      "hq_country": "Australia",
+      "ownership": "Publica",
+      "listing": "ASX: PNV",
+      "market_cap": "~AUD 632m (2026)",
+      "revenue": "AUD 150,0m en FY26 (cerrado 30-jun-2026), +16,1% (+20,3% a tipo de cambio constante)",
+      "ceo": "Bruce Peatey",
+      "innovation_contact": null,
+      "products": "NovoSorb BTM (Biodegradable Temporising Matrix), plataforma de polimeros bioabsorbibles NovoSorb, MTX",
+      "pricing": "No publico",
+      "countries": "Segmentos: EEUU, Australia/Nueva Zelanda y otros paises. La mayor parte de los ingresos vienen de EEUU.",
+      "ma_history": "Sin adquisiciones relevantes reportadas.",
+      "sources": [
+        "https://kalkine.com.au/news/healthcare/polynovo-asxpnv-posts-record-150m-fy26-revenue",
+        "https://www.marketindex.com.au/asx/pnv"
+      ]
+    },
+    {
+      "name": "Advancis Medical",
+      "confirmed_exhibitor": true,
+      "booth": "I30",
+      "hq_country": "Reino Unido",
+      "ownership": "Privada - PENDIENTE VERIFICAR estructura accionaria",
+      "listing": "No cotiza",
+      "market_cap": null,
+      "revenue": null,
+      "ceo": null,
+      "innovation_contact": null,
+      "products": "Activon (apositos de miel de manuka de grado medico), Eclypse (superabsorbentes), Advazorb, Silflex",
+      "pricing": "No publico (contratos NHS)",
+      "countries": "Reino Unido, EEUU e internacional",
+      "ma_history": "Fundada en 2004. No se hallo informacion publica de propiedad o M&A en esta busqueda.",
+      "sources": [
+        "https://us.advancismedical.com/pages/about-us"
+      ]
+    },
+    {
+      "name": "Winner Medical Co., Ltd.",
+      "confirmed_exhibitor": true,
+      "booth": "E60",
+      "hq_country": "China (Shenzhen)",
+      "ownership": "Publica",
+      "listing": "Shenzhen SE: 300888",
+      "market_cap": "~CNY 18.250m / ~USD 2.480m (2026)",
+      "revenue": "~USD 1.550m TTM (jul-2026)",
+      "ceo": "Li Jianquan (fundador, presidente y CEO)",
+      "innovation_contact": null,
+      "products": "Apositos y consumibles de cuidado de heridas, prevencion de infecciones y cuidado domiciliario; algodon medico (marca Purcotton)",
+      "pricing": "No publico",
+      "countries": "Exporta a mas de 110 paises y regiones; apositos presentes en mas de 70 paises. Mercados clave: EEUU, Europa, China y Japon.",
+      "ma_history": "ADQUIRENTE: GRI (Global Resources International) para reforzar su cadena de suministro global. Fundada en 1991.",
+      "sources": [
+        "https://stockanalysis.com/quote/she/300888/market-cap/",
+        "https://www.winnermedical.com/Winner-Medical-Expands-Internationally-Acquires-GRI-to-Build-a-Resilient-Global-Supply-Chain.html"
+      ]
+    },
+    {
+      "name": "Mediq",
+      "confirmed_exhibitor": true,
+      "booth": "G60",
+      "hq_country": "Paises Bajos",
+      "ownership": "Privada - propiedad de Advent International (private equity) desde 2012",
+      "listing": "No cotiza (deslistada de Euronext Amsterdam en 2012)",
+      "market_cap": "No divulgada. PRECAUCION: las cifras de facturacion de bases de datos de terceros para Mediq son inconsistentes; verificar con la companiia.",
+      "revenue": "PENDIENTE VERIFICAR (fuentes de terceros contradictorias)",
+      "ceo": null,
+      "innovation_contact": null,
+      "products": "Distribucion medica: cuidado de heridas, ostomia, continencia, diabetes, nutricion",
+      "pricing": "No publico (distribuidor: precios por contrato)",
+      "countries": "Mas de 3.000 empleados. Opera en Paises Bajos, Dinamarca, Alemania, Noruega, Suecia, Finlandia, Hungria, Suiza, Belgica, Estonia, Letonia, Lituania y Reino Unido (13 paises segun EWMA; la division Direct & Institutional cubre 14).",
+      "ma_history": "ADQUIRIDA por Advent International (24-sep-2012, take-private de Euronext Amsterdam). Advent hizo una salida parcial posteriormente.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mediq",
+        "https://www.unquote.com/benelux/official-record/70427/advent-in-partial-exit-from-mediq"
+      ]
+    },
+    {
+      "name": "Welcare Industries S.p.A.",
+      "confirmed_exhibitor": true,
+      "booth": "C30",
+      "hq_country": "Italia (Orvieto)",
+      "ownership": "Privada - filial del Grupo Labomar (Labomar cotiza en Euronext Growth Milan)",
+      "listing": "No cotiza directamente; matriz Labomar S.p.A. en Euronext Growth Milan",
+      "market_cap": "Valor de la transaccion: EUR 9,5m por el 70% (implica ~EUR 13,6m por el 100%)",
+      "revenue": null,
+      "ceo": "Fundada por Fulvia Lazzarotto en 2001",
+      "innovation_contact": null,
+      "products": "Dispositivos medicos para prevencion de infecciones y tratamiento de patologias cutaneas y heridas cronicas",
+      "pricing": "No publico",
+      "countries": "Italia y mercados de exportacion",
+      "ma_history": "ADQUIRIDA: Labomar S.p.A. compro el 70% del Grupo Welcare por EUR 9,5m (LOI jun-2021, cierre del 63% en jul-2021 y un 7% adicional hacia fin de 2021).",
+      "sources": [
+        "https://labomar.com/en/2021/07/14/labomar-acquires-majority-of-welcare-group/",
+        "https://uk.marketscreener.com/quote/stock/LABOMAR-S-P-A-113278563/news/Labomar-S-p-A-completed-the-acquisition-of-63-stake-in-Welcare-Group-35868002/"
+      ]
     }
   ]
 }
